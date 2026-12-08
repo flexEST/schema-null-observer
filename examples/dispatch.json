@@ -1,0 +1,21 @@
+{
+  "baseline": "stable", "candidate": "canary", "minSamples": 4,
+  "fields": [
+    {"path":["dispatch","pickupWindow"], "kind":"string", "maxIncreaseBps":{"missing":0,"null":1000,"wrongKind":0}},
+    {"path":["items"], "kind":"array", "maxIncreaseBps":{"missing":0,"null":0,"wrongKind":0}}
+  ],
+  "cohorts": {
+    "stable": [
+      {"dispatch":{"pickupWindow":"09:00–10:00"},"items":["box"]},
+      {"dispatch":{"pickupWindow":"10:00–11:00"},"items":["sleeve"]},
+      {"dispatch":{"pickupWindow":"11:00–12:00"},"items":["roll"]},
+      {"dispatch":{"pickupWindow":"13:00–14:00"},"items":["tube"]}
+    ],
+    "canary": [
+      {"dispatch":{"pickupWindow":"09:00–10:00"},"items":["box"]},
+      {"dispatch":null,"items":["sleeve"]},
+      {"dispatch":{},"items":["roll"]},
+      {"dispatch":{"pickupWindow":{"start":"13:00"}},"items":["tube"]}
+    ]
+  }
+}
